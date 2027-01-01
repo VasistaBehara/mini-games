@@ -59,7 +59,7 @@ npm run dev
 The games will be available at `http://localhost:8080`
 
 ### Production
-These are static HTML files - simply deploy to any web server or static hosting (GitHub Pages, Netlify, Vercel, etc.)
+The [live arcade](https://vasistabehara.github.io/mini-games/) is published to GitHub Pages by the deployment workflow on pushes to `claude`. The workflow uploads the HTML, CSS, and JavaScript directly.
 
 ## 📁 Project Structure
 ```
