@@ -1409,6 +1409,8 @@ button {
     gap: var(--space-sm);
 }
 
+.arcade-online-link { margin: 0 auto 1.25rem; text-align: center; }
+.arcade-actions .arcade-online-link { margin: 0; }
 .arcade-actions [hidden] { display: none; }
 .arcade-install-hint:not(:empty) { margin-top: var(--space-sm); text-align: center; }
 .btn, .mode-btn, .back-btn, .setup-option { min-height: 44px; }

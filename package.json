@@ -5,7 +5,9 @@
     "main": "index.html",
     "scripts": {
         "dev": "live-server --port=8080 --open=/",
-        "start": "serve -s . -l 8080"
+        "start": "serve -s . -l 8080",
+        "multiplayer": "node server/index.mjs",
+        "test:multiplayer": "node --test server/*.test.mjs"
     },
     "keywords": [
         "games",

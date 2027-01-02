@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Multiplayer | Mini Games Arcade</title>
+    <meta name="theme-color" content="#12121a">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icons/arcade-180.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/install.js" defer></script>
+    <link rel="stylesheet" href="css/multiplayer.css">
+    <script type="module" src="js/multiplayer.mjs"></script>
+</head>
+<body>
+    <div class="page-wrapper">
+        <header class="nav-header">
+            <div class="container nav-content">
+                <a href="./" class="nav-logo"><span class="nav-logo-icon" aria-hidden="true">🎮</span>
+                    <span class="title-gradient">Mini Games</span></a>
+                <a href="./" class="back-btn">← Arcade</a>
+            </div>
+        </header>
+        <main class="container online-page">
+            <header class="online-heading">
+                <h1 id="online-title" class="title-gradient">Online multiplayer</h1>
+                <p id="online-intro">Share a private room code and play with a friend on another device.</p>
+            </header>
+            <p id="online-notice" class="online-notice" role="status"></p>
+            <div id="online-entry" class="online-entry">
+                <section class="glass-card online-card">
+                    <h2>Create a room</h2>
+                    <form id="create-room" class="online-form">
+                        <label for="initial-game">Game</label>
+                        <select id="initial-game" name="game">
+                            <option value="">Pick in the lobby</option>
+                        </select>
+                        <button class="btn btn-primary" disabled>Create room</button>
+                    </form>
+                </section>
+                <section class="glass-card online-card">
+                    <h2>Join a room</h2>
+                    <form id="join-room" class="online-form">
+                        <label for="room-code">Room code</label>
+                        <input id="room-code" name="code" required maxlength="7" autocomplete="off"
+                            autocapitalize="characters" spellcheck="false" pattern="[A-HJ-NP-Za-hj-np-z2-9]{7}">
+                        <button class="btn btn-primary" disabled>Join room</button>
+                    </form>
+                </section>
+            </div>
+            <section id="online-room" class="glass-card online-card" aria-labelledby="room-heading" hidden>
+                <div class="online-room-header">
+                    <div>
+                        <h2 id="room-heading" tabindex="-1">Room <span id="active-code"></span></h2>
+                        <p id="room-seats"></p>
+                    </div>
+                    <button id="leave-room" class="btn btn-secondary" type="button">Leave room</button>
+                </div>
+                <div class="online-invite">
+                    <label for="invite-url">Invite link</label>
+                    <input id="invite-url" readonly>
+                    <button id="copy-invite" class="btn btn-secondary" type="button">Copy invite</button>
+                </div>
+                <div id="room-lobby" class="online-lobby">
+                    <label for="room-game">Game</label>
+                    <select id="room-game"></select>
+                    <button id="start-round" class="btn btn-primary" type="button">Start round</button>
+                </div>
+                <section id="round-panel" aria-labelledby="round-heading" hidden>
+                    <h3 id="round-heading"></h3>
+                    <p id="round-status" role="status"></p>
+                    <div id="round-board"></div>
+                    <div class="online-round-actions">
+                        <button id="rematch" class="btn btn-primary" type="button">Play again</button>
+                        <button id="return-lobby" class="btn btn-secondary" type="button">Back to lobby</button>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

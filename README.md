@@ -97,6 +97,33 @@ MIT License - feel free to use for personal or commercial projects.
 
 Built with ❤️ | Mini Games Arcade © 2026
 
+## Online multiplayer
+
+Online rooms work across two browsers. From the arcade, choose **Play online**, create a room, share its invite, then pick a game in the lobby. From a game page, **Play online** preselects that game. Create a room for it or enter an existing room code. Once both players join, the host starts the round. Use the same room for rematches or return to the lobby to switch games.
+
+The online versions support two players in Tic-Tac-Toe, Bingo, and Dots & Boxes. Bingo players alternate calling numbers and mark their own cards. The server sends each player only their own card and never sends the uncalled deck. Dots & Boxes uses a 3×3 box board and gives a player another turn for completing a box.
+
+### Test locally
+
+Use Node.js 22 or later. The multiplayer server uses Node’s built-in modules and does not require an install.
+
+```sh
+node --test server/*.test.mjs
+node server/index.mjs
+```
+
+Open [localhost:8080/mini-games/](http://localhost:8080/mini-games/) in two independent browser sessions, for example a regular window and a private window. To test on two devices on a trusted local network, start with `HOST=0.0.0.0 node server/index.mjs` and open the computer’s LAN address on both devices. Invite links use the hostname the first player opened.
+
+### Host public rooms
+
+Use Cloudflare Workers Free with the SQLite-backed Durable Object binding in `wrangler.jsonc`. In Workers Builds, connect the `claude` branch of this repo to a Worker named `mini-games-rooms` and use `npx wrangler deploy` as the deployment command. The Worker serves only the room API; GitHub Pages serves the arcade.
+
+After `/api/health` responds on the Worker’s HTTPS URL, set the GitHub Actions repository variable `MULTIPLAYER_API_URL` to that public URL plus `/api` and rerun the latest Pages deployment. The Pages build hides **Play online** links until this endpoint is configured. Keep `ARCADE_ORIGINS` limited to your actual arcade origins; if a custom domain is added later, append it with a comma.
+
+A separate Durable Object stores each room. Game updates normally arrive through an authenticated WebSocket, and the browser falls back to periodic requests if the connection drops. An empty room is deleted when the last player leaves. Rooms also expire after two hours without a join, game action, or explicit leave; polling and idle tabs do not extend this. Refreshing the same tab can recover its seat until the room expires.
+
+For local Workers development, use `wrangler dev` and override `ARCADE_ORIGINS` with your loopback arcade origin. Start the Node preview with `ARCADE_API_BASE=http://127.0.0.1:8787/api` to test both components together. Run `node --test server/*.test.mjs` to exercise the room rules and local server.
+
 ## Install the arcade
 
 Open the arcade in Chrome and choose **Install app** or **Add to Home screen**. On iPhone or iPad, open the arcade in Safari and use **Share → Add to Home Screen**. Installation is optional. The same URL also works in a browser tab.

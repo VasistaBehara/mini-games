@@ -22,10 +22,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Collect static site files
+        env:
+          MULTIPLAYER_API_URL: ${{ vars.MULTIPLAYER_API_URL }}
         run: |
           mkdir site
-          cp index.html bingo.html dotsandboxes.html tictactoe.html manifest.webmanifest sw.js site/
+          cp index.html bingo.html dotsandboxes.html tictactoe.html multiplayer.html manifest.webmanifest sw.js site/
           cp -R css js icons site/
+          python3 -c 'import json, os; print(json.dumps({"apiBase": os.environ.get("MULTIPLAYER_API_URL", "")}))' > site/multiplayer-config.json
+          if [ -z "$MULTIPLAYER_API_URL" ]; then
+            printf '\n.arcade-online-link { display: none; }\n' >> site/css/styles.css
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
