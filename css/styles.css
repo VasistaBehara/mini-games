@@ -109,7 +109,6 @@ body {
     color: var(--color-text-primary);
     min-height: 100vh;
     line-height: 1.6;
-    overflow-x: hidden;
 }
 
 /* Animated Background */
@@ -166,6 +165,7 @@ button {
 
 .page-wrapper {
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
 }
@@ -398,11 +398,14 @@ button {
    ======================================== */
 .game-container {
     flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: var(--space-xl) 0;
+    padding: var(--space-xl) var(--space-md);
     gap: var(--space-xl);
 }
 
@@ -498,14 +501,16 @@ button {
    ======================================== */
 .ttt-board {
     display: grid;
+    width: min(100%, 24rem);
     grid-template-columns: repeat(3, 1fr);
     gap: var(--space-md);
     padding: var(--space-lg);
 }
 
 .ttt-cell {
-    width: 100px;
-    height: 100px;
+    min-width: 0;
+    width: 100%;
+    aspect-ratio: 1;
     background: var(--color-bg-tertiary);
     border: 2px solid rgba(255, 255, 255, 0.1);
     border-radius: var(--radius-lg);
@@ -576,6 +581,8 @@ button {
     width: 100%;
 }
 
+.bingo-player-first { order: -1; }
+
 .bingo-player-section {
     text-align: center;
     flex: 0 0 320px;
@@ -607,13 +614,13 @@ button {
 
 .bingo-header {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: var(--space-xs);
     margin-bottom: var(--space-sm);
 }
 
 .bingo-header-cell {
-    width: 45px;
+    min-width: 0;
     height: 35px;
     display: flex;
     align-items: center;
@@ -645,13 +652,15 @@ button {
 
 .bingo-grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: var(--space-xs);
 }
 
 .bingo-cell {
-    width: 45px;
-    height: 45px;
+    min-width: 0;
+    width: 100%;
+    min-height: 44px;
+    aspect-ratio: 1;
     background: var(--color-bg-tertiary);
     border: 2px solid rgba(255, 255, 255, 0.1);
     border-radius: var(--radius-md);
@@ -809,6 +818,8 @@ button {
    ======================================== */
 .game-controls {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: var(--space-md);
     margin-top: var(--space-lg);
 }
@@ -839,6 +850,10 @@ button {
 
 .winner-content {
     text-align: center;
+    width: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: var(--space-lg);
     animation: scaleIn 0.5s ease-out;
 }
 
@@ -877,6 +892,7 @@ button {
 
 .winner-buttons {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--space-md);
     justify-content: center;
 }
@@ -963,47 +979,10 @@ button {
         grid-template-columns: 1fr;
     }
 
-    .ttt-cell {
-        width: 80px;
-        height: 80px;
-        font-size: var(--font-size-2xl);
-    }
-
     .scoreboard {
         flex-wrap: wrap;
         justify-content: center;
         gap: var(--space-md);
-    }
-
-    .bingo-game-area {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    /* Reset fixed widths for mobile */
-    .bingo-player-section,
-    .caller-section {
-        flex: 1 1 auto;
-        width: 100%;
-        max-width: 400px;
-        /* Optional: keep them from getting too wide */
-    }
-
-    .bingo-cell {
-        width: 45px;
-        height: 45px;
-        font-size: var(--font-size-sm);
-    }
-
-    .bingo-header-cell {
-        width: 45px;
-        height: 35px;
-    }
-
-    .caller-section {
-        min-width: 100%;
-        margin: var(--space-lg) 0;
-        /* Add spacing when stacked */
     }
 
     .hero-title {
@@ -1024,22 +1003,27 @@ button {
         padding: 0 var(--space-md);
     }
 
-    .ttt-cell {
-        width: 70px;
-        height: 70px;
+    .ttt-board {
+        padding: var(--space-md);
+        gap: var(--space-sm);
     }
 
-    .bingo-cell {
-        width: 40px;
-        height: 40px;
-        font-size: var(--font-size-xs);
+    .mode-btn {
+        padding-inline: var(--space-md);
     }
 
-    .bingo-header-cell {
-        width: 40px;
-        height: 30px;
-        font-size: var(--font-size-md);
+    .scoreboard {
+        padding: var(--space-sm) var(--space-md);
+        gap: var(--space-sm);
+        width: min(100%, 24rem);
     }
+
+    .score-item {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .score-label { font-size: var(--font-size-xs); }
 
     .btn {
         padding: var(--space-sm) var(--space-lg);
@@ -1265,10 +1249,13 @@ button {
 
 /* Game Board */
 .dab-board {
+    --dab-count: 3;
+    --dab-dot-size: clamp(24px, 5vw, 28px);
+    --dab-cell-size: min(50px, calc((100vw - 3rem - 2px - (var(--dab-count) + 1) * var(--dab-dot-size)) / var(--dab-count)));
     display: grid;
     gap: 0;
     background: var(--color-bg-card);
-    padding: var(--space-lg);
+    padding: var(--space-sm);
     border-radius: var(--radius-xl);
     border: var(--border-glass);
 }
@@ -1279,12 +1266,18 @@ button {
 
 /* Dots */
 .dab-dot {
-    width: 16px;
-    height: 16px;
+    width: var(--dab-dot-size);
+    height: var(--dab-dot-size);
+    display: grid;
+    place-items: center;
+}
+
+.dab-dot::before {
+    content: '';
+    width: 60%;
+    aspect-ratio: 1;
+    border-radius: 50%;
     background: var(--color-text-primary);
-    border-radius: var(--radius-full);
-    z-index: 10;
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
 }
 
 /* Lines */
@@ -1296,13 +1289,13 @@ button {
 }
 
 .dab-line.horizontal {
-    width: 50px;
-    height: 16px;
+    width: var(--dab-cell-size);
+    height: var(--dab-dot-size);
 }
 
 .dab-line.vertical {
-    width: 16px;
-    height: 50px;
+    width: var(--dab-dot-size);
+    height: var(--dab-cell-size);
 }
 
 .dab-line::after {
@@ -1360,8 +1353,8 @@ button {
 
 /* Boxes */
 .dab-box {
-    width: 50px;
-    height: 50px;
+    width: var(--dab-cell-size);
+    height: var(--dab-cell-size);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1392,12 +1385,6 @@ button {
     background: rgba(139, 92, 246, 0.4);
 }
 
-/* Spacer for grid alignment */
-.dab-spacer {
-    width: 50px;
-    height: 16px;
-}
-
 @keyframes boxClaimed {
     0% {
         transform: scale(0);
@@ -1414,54 +1401,67 @@ button {
     }
 }
 
-/* ========================================
-   Responsive - Dots and Boxes
-   ======================================== */
-@media (max-width: 600px) {
-    .dab-line.horizontal {
-        width: 40px;
-    }
-
-    .dab-line.vertical {
-        height: 40px;
-    }
-
-    .dab-box {
-        width: 40px;
-        height: 40px;
-        font-size: var(--font-size-md);
-    }
-
-    .dab-spacer {
-        width: 40px;
-    }
-
-    .dab-dot {
-        width: 12px;
-        height: 12px;
-    }
-
-    .dab-setup {
-        padding: var(--space-lg);
-    }
+/* Arcade install controls and small-screen layouts */
+.arcade-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
 }
 
-@media (max-width: 400px) {
-    .dab-line.horizontal {
-        width: 30px;
+.arcade-actions [hidden] { display: none; }
+.arcade-install-hint:not(:empty) { margin-top: var(--space-sm); text-align: center; }
+.btn, .mode-btn, .back-btn, .setup-option { min-height: 44px; }
+:is(button, a, input, select):focus-visible { outline: 2px solid #a5b4fc; outline-offset: 3px; }
+
+@media (max-width: 70rem) {
+    .bingo-game-area {
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-lg);
     }
 
-    .dab-line.vertical {
-        height: 30px;
+    .bingo-player-first { order: 0; }
+
+    .bingo-player-section,
+    .caller-section {
+        flex: none;
+        width: min(100%, 25rem);
     }
 
-    .dab-box {
-        width: 30px;
-        height: 30px;
-        font-size: var(--font-size-sm);
+    .caller-section {
+        position: sticky;
+        top: 0;
+        z-index: 15;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+        align-items: center;
+        gap: var(--space-sm);
+        padding: var(--space-sm);
+        height: auto;
+        background: var(--color-bg-secondary);
     }
 
-    .dab-spacer {
-        width: 30px;
+    .caller-title { position: absolute; clip-path: inset(50%); white-space: nowrap; }
+    .caller-section .current-call { min-height: 0; margin: 0; font-size: var(--font-size-2xl); }
+    .caller-section .call-btn { padding-inline: var(--space-sm); }
+}
+
+@media (max-width: 37.5rem) {
+    .game-container { gap: var(--space-md); }
+    .nav-content { flex-wrap: wrap; gap: var(--space-sm); }
+    .nav-logo { font-size: var(--font-size-lg); }
+    .nav-logo-icon { font-size: var(--font-size-xl); }
+    .back-btn { font-size: var(--font-size-sm); }
+    .dab-setup, .dab-scoreboard { padding: var(--space-md); }
+    .dab-scoreboard { gap: var(--space-sm); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }

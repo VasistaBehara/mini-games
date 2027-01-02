@@ -131,6 +131,7 @@ class DotsAndBoxes {
     renderBoard() {
         const size = this.boardSize;
         this.boardEl.innerHTML = '';
+        this.boardEl.style.setProperty('--dab-count', size);
 
         // Build the board row by row
         for (let row = 0; row <= size; row++) {
@@ -146,7 +147,9 @@ class DotsAndBoxes {
 
                 // Add horizontal line (except after last dot)
                 if (col < size) {
-                    const hLine = document.createElement('div');
+                    const hLine = document.createElement('button');
+                    hLine.type = 'button';
+                    hLine.setAttribute('aria-label', `Horizontal edge, row ${row + 1}, column ${col + 1}`);
                     hLine.className = 'dab-line horizontal';
                     hLine.dataset.row = row;
                     hLine.dataset.col = col;
@@ -154,6 +157,7 @@ class DotsAndBoxes {
 
                     if (this.horizontalLines[row][col]) {
                         hLine.classList.add('drawn');
+                        hLine.setAttribute('aria-disabled', 'true');
                         // Find who drew it (we don't track this, so just use current styling)
                     }
 
@@ -171,7 +175,9 @@ class DotsAndBoxes {
 
                 for (let col = 0; col <= size; col++) {
                     // Add vertical line
-                    const vLine = document.createElement('div');
+                    const vLine = document.createElement('button');
+                    vLine.type = 'button';
+                    vLine.setAttribute('aria-label', `Vertical edge, row ${row + 1}, column ${col + 1}`);
                     vLine.className = 'dab-line vertical';
                     vLine.dataset.row = row;
                     vLine.dataset.col = col;
@@ -179,6 +185,7 @@ class DotsAndBoxes {
 
                     if (this.verticalLines[row][col]) {
                         vLine.classList.add('drawn');
+                        vLine.setAttribute('aria-disabled', 'true');
                     }
 
                     vLine.addEventListener('click', () => this.handleLineClick('v', row, col));
@@ -258,6 +265,7 @@ class DotsAndBoxes {
         const lineEl = document.querySelector(`.dab-line[data-type="${type}"][data-row="${row}"][data-col="${col}"]`);
         if (lineEl) {
             lineEl.classList.add('drawn', `p${currentPlayer + 1}`);
+            lineEl.setAttribute('aria-disabled', 'true');
         }
 
         // Check if any boxes were completed

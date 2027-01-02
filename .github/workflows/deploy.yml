@@ -24,8 +24,8 @@ jobs:
       - name: Collect static site files
         run: |
           mkdir site
-          cp index.html bingo.html dotsandboxes.html tictactoe.html site/
-          cp -R css js site/
+          cp index.html bingo.html dotsandboxes.html tictactoe.html manifest.webmanifest sw.js site/
+          cp -R css js icons site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

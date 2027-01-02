@@ -7,7 +7,11 @@
     <meta name="description"
         content="Mini Games Arcade - Play classic games like Tic-Tac-Toe and Bingo against AI opponents">
     <title>Mini Games Arcade | Play Classic Games</title>
+    <meta name="theme-color" content="#12121a">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icons/arcade-180.png">
     <link rel="stylesheet" href="css/styles.css">
+    <script src="js/install.js" defer></script>
     <link rel="icon"
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
 </head>
@@ -37,6 +41,11 @@
                     Track your scores and aim for the top!
                 </p>
             </section>
+
+            <div class="arcade-actions">
+                <button class="btn btn-secondary" type="button" id="install-arcade" hidden>Install app</button>
+            </div>
+            <p class="arcade-install-hint" id="install-hint" role="status"></p>
 
             <!-- Games Grid -->
             <section class="games-section">

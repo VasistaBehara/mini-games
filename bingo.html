@@ -6,7 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Play Bingo against an AI opponent - race to complete your card first!">
     <title>Bingo | Mini Games Arcade</title>
+    <meta name="theme-color" content="#12121a">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icons/arcade-180.png">
     <link rel="stylesheet" href="css/styles.css">
+    <script src="js/install.js" defer></script>
     <link rel="icon"
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
 </head>
@@ -39,6 +43,7 @@
                 <p class="game-subtitle" id="game-subtitle">Race the AI to complete a line first!</p>
             </div>
 
+
             <!-- Mode Selector -->
             <div class="mode-selector glass-card">
                 <button class="mode-btn active" id="mode-ai">🤖 vs AI</button>
@@ -59,8 +64,20 @@
 
             <!-- Bingo Game Area -->
             <div class="bingo-game-area">
+                <!-- Number Caller -->
+                <div class="caller-section glass-card">
+                    <div class="caller-title">Current Number</div>
+                    <div class="current-call" id="current-call" aria-live="polite">
+                        <span class="letter"></span>
+                        <span class="number">--</span>
+                    </div>
+                    <button class="btn btn-primary call-btn" id="call-btn">
+                        📢 Call Number
+                    </button>
+                </div>
+
                 <!-- Player 1's Card -->
-                <div class="bingo-player-section">
+                <div class="bingo-player-section bingo-player-first">
                     <div class="bingo-player-label player" id="card1-label">Your Card</div>
                     <div class="bingo-card glass-card">
                         <div class="bingo-header">
@@ -77,19 +94,6 @@
                     <label class="auto-mark-toggle">
                         <input type="checkbox" id="p1-auto-mark"> Auto-mark numbers
                     </label>
-                </div>
-
-                <!-- Number Caller -->
-                <div class="caller-section glass-card">
-                    <div class="caller-title">Current Number</div>
-                    <div class="current-call" id="current-call">
-                        <span class="letter"></span>
-                        <span class="number">--</span>
-                    </div>
-                    <button class="btn btn-primary call-btn" id="call-btn">
-                        📢 Call Number
-                    </button>
-                    <!-- <div class="called-numbers"> Removed from here -->
                 </div>
 
                 <!-- Player 2 / AI Card -->

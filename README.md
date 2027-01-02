@@ -96,3 +96,11 @@ MIT License - feel free to use for personal or commercial projects.
 ---
 
 Built with ❤️ | Mini Games Arcade © 2026
+
+## Install the arcade
+
+Open the arcade in Chrome and choose **Install app** or **Add to Home screen**. On iPhone or iPad, open the arcade in Safari and use **Share → Add to Home Screen**. Installation is optional. The same URL also works in a browser tab.
+
+Open the arcade once online so the local games and their assets can be saved by the service worker. Tic-Tac-Toe, Bingo, and Dots & Boxes can then run without internet. Online rooms always need a connection to the room server.
+
+The manifest, icons, and service worker live under the same path as the arcade, so installs on GitHub Pages stay within `/mini-games/`. When updating the offline game files, increment the cache version in `sw.js` and update its precache list if a game is added.

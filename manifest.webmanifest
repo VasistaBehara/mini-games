@@ -1,0 +1,14 @@
+{
+    "name": "Mini Games Arcade",
+    "short_name": "Mini Games",
+    "description": "Play Tic-Tac-Toe, Bingo, and Dots & Boxes.",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#0a0a0f",
+    "theme_color": "#12121a",
+    "icons": [
+        { "src": "icons/arcade-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+        { "src": "icons/arcade-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+    ]
+}
