@@ -79,7 +79,11 @@ export function actInRoom(room, token, action) {
         room.touched = Date.now();
         return null;
     }
-    if (action.version !== room.version) throw new RoomError(409, 'The room changed. Review the latest board and try again.');
+    if (action.type === 'move' && room.game === 'number-slide' && room.round) {
+        if (action.roundId !== room.round.id) throw new RoomError(409, 'This race has ended. Review the current round.');
+    } else if (action.version !== room.version) {
+        throw new RoomError(409, 'The room changed. Review the latest board and try again.');
+    }
     if (['select', 'start', 'lobby'].includes(action.type)) {
         if (player !== room.host) throw new RoomError(403, 'The host manages the game and starts rounds.');
         if (action.type === 'select') {
@@ -90,6 +94,7 @@ export function actInRoom(room, token, action) {
             if (!room.game || room.seats.includes(null)) throw new RoomError(409, 'Select a game and wait for two players.');
             if (room.round && room.round.winner === null) throw new RoomError(409, 'The current round is still in progress.');
             room.round = newRound(room.game, room.nextFirst);
+            if (room.game === 'number-slide') room.round.id = room.version + 1;
             room.nextFirst = 1 - room.nextFirst;
         }
     } else if (action.type === 'move' && room.round) playMove(room.game, room.round, player, action);

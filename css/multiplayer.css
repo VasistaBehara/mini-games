@@ -26,6 +26,7 @@
 .online-round-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1rem; }
 #round-panel { padding-top: 1rem; }
 #round-status { margin-bottom: .9rem; }
+#round-board .bonus-panel { margin-inline: auto; }
 .online-grid { display: grid; gap: .4rem; max-width: 25rem; margin-block: .75rem; text-align: center; }
 .online-grid button {
     aspect-ratio: 1;

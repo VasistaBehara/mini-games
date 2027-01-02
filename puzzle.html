@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#12121a">
+    <title>Arcade Puzzle | Mini Games</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icons/arcade-180.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/bonus-games.css">
+    <script src="js/install.js" defer></script>
+    <script type="module" src="js/bonus-local.mjs"></script>
+</head>
+<body>
+    <div class="page-wrapper">
+        <header class="nav-header">
+            <div class="container nav-content">
+                <a href="./" class="nav-logo"><span class="nav-logo-icon" aria-hidden="true">🎮</span>
+                    <span class="title-gradient">Mini Games</span></a>
+                <a href="./" class="back-btn">← Back to Games</a>
+            </div>
+        </header>
+        <main class="game-container bonus-game">
+            <header class="game-header">
+                <h1 id="bonus-title" class="game-title title-gradient">Arcade puzzle</h1>
+                <p id="bonus-instructions" class="game-subtitle"></p>
+            </header>
+            <div id="bonus-controls" class="bonus-controls">
+                <label for="bonus-mode" id="bonus-mode-label">Mode</label>
+                <select id="bonus-mode"></select>
+                <button type="button" class="btn btn-secondary" id="bonus-restart">New round</button>
+                <a class="btn btn-primary arcade-online-link" id="bonus-online" href="multiplayer.html" hidden>Play online</a>
+            </div>
+            <p id="bonus-status" class="turn-indicator bonus-status" role="status"></p>
+            <div id="bonus-board" class="bonus-board"></div>
+        </main>
+    </div>
+</body>
+</html>

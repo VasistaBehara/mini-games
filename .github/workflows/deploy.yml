@@ -26,7 +26,7 @@ jobs:
           MULTIPLAYER_API_URL: ${{ vars.MULTIPLAYER_API_URL || 'https://mini-games-rooms.vasistabehara-arcade.workers.dev/api' }}
         run: |
           mkdir site
-          cp index.html bingo.html dotsandboxes.html tictactoe.html multiplayer.html manifest.webmanifest sw.js site/
+          cp index.html bingo.html dotsandboxes.html tictactoe.html multiplayer.html puzzle.html manifest.webmanifest sw.js site/
           cp -R css js icons site/
           python3 -c 'import json, os; print(json.dumps({"apiBase": os.environ.get("MULTIPLAYER_API_URL", "")}))' > site/multiplayer-config.json
           if [ -z "$MULTIPLAYER_API_URL" ]; then

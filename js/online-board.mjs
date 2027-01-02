@@ -1,22 +1,8 @@
+import { grid, moveButton, replaceBoard } from './board-ui.mjs';
+import { bonusBoard, bonusHint } from './bonus-boards.mjs';
+import { isBonusGame } from './bonus-rules.mjs';
+
 const symbols = ['X', 'O'];
-
-function moveButton(key, text, label, enabled, handler) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = text;
-    button.dataset.moveKey = key;
-    button.setAttribute('aria-label', label);
-    button.setAttribute('aria-disabled', String(!enabled));
-    button.onclick = () => { if (enabled) handler(); };
-    return button;
-}
-
-function grid(className, columns) {
-    const element = document.createElement('div');
-    element.className = className;
-    element.style.gridTemplateColumns = `repeat(${columns}, minmax(0, 1fr))`;
-    return element;
-}
 
 const boards = {
     'tic-tac-toe'(state, move) {
@@ -105,19 +91,14 @@ const boards = {
 };
 
 export function renderBoard(container, state, move) {
-    const focused = document.activeElement?.dataset.moveKey;
-    const board = boards[state.game](state, move);
+    const board = isBonusGame(state.game) ? bonusBoard(state, move) : boards[state.game](state, move);
     if (state.game === 'tic-tac-toe') {
         const previousCells = container.querySelectorAll('.ttt-cell');
         board.querySelectorAll('.ttt-cell').forEach((cell, index) => {
             if (cell.textContent && previousCells[index]?.textContent === '') cell.classList.add('animate');
         });
     }
-    container.replaceChildren(board);
-    if (focused) {
-        const button = [...container.querySelectorAll('button')].find(item => item.dataset.moveKey === focused);
-        button?.focus({ preventScroll: true });
-    }
+    replaceBoard(container, board);
 }
 
 export function describeRound(state) {
@@ -128,6 +109,11 @@ export function describeRound(state) {
         if (round.called.length === 75) return 'All numbers have been called. Mark your remaining numbers.';
         const call = round.turn === player ? 'Your turn to call a number.' : 'Your friend calls next.';
         return `${call} You can mark any number already called.`;
+    }
+    if (game === 'number-slide') return 'You have the same starting board. First to solve it wins.';
+    if (game === 'memory-match' || game === 'last-token') {
+        const turn = round.turn === player ? 'Your turn.' : 'Your friend’s turn.';
+        return `${turn} ${bonusHint(game, round)}`.trim();
     }
     const mark = game === 'tic-tac-toe' ? `You play ${symbols[player]}. ` : '';
     return `${mark}${round.turn === player ? 'Your turn.' : 'Your friend’s turn.'}`;

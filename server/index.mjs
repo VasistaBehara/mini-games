@@ -46,7 +46,7 @@ async function servePage(path, response) {
     }
     const file = path === '/mini-games/' ? 'index.html' : path.slice('/mini-games/'.length);
     if (!path.startsWith('/mini-games/') ||
-        !/^(?:(?:index|multiplayer|tictactoe|bingo|dotsandboxes)\.html|manifest\.webmanifest|sw\.js|icons\/arcade-(?:180|192|512)\.png|(?:js|css)\/[a-z-]+\.(?:js|mjs|css))$/.test(file)) {
+        !/^(?:(?:index|multiplayer|tictactoe|bingo|dotsandboxes|puzzle)\.html|manifest\.webmanifest|sw\.js|icons\/arcade-(?:180|192|512)\.png|(?:js|css)\/[a-z-]+\.(?:js|mjs|css))$/.test(file)) {
         throw new RoomError(404, 'Page not found.');
     }
     const body = await readFile(new URL(file, root)).catch(() => { throw new RoomError(404, 'File not found.'); });

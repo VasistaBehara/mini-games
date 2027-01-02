@@ -1,10 +1,11 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `mini-games:${scope.pathname}:`;
-const cacheName = `${cachePrefix}v2`;
+const cacheName = `${cachePrefix}v3`;
 const onlinePage = new URL('multiplayer.html', scope).href;
 const precache = [
-    './', 'index.html', 'tictactoe.html', 'bingo.html', 'dotsandboxes.html',
-    'manifest.webmanifest', 'css/styles.css', 'js/install.js',
+    './', 'index.html', 'tictactoe.html', 'bingo.html', 'dotsandboxes.html', 'puzzle.html',
+    'manifest.webmanifest', 'css/styles.css', 'css/bonus-games.css', 'js/install.js',
+    'js/board-ui.mjs', 'js/bonus-boards.mjs', 'js/bonus-local.mjs', 'js/bonus-rules.mjs',
     'js/tictactoe.js', 'js/bingo.js', 'js/dotsandboxes.js',
     'icons/arcade-180.png', 'icons/arcade-192.png', 'icons/arcade-512.png'
 ].map(path => new URL(path, scope).href);

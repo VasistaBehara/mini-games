@@ -1,7 +1,7 @@
 {
     "name": "Mini Games Arcade",
     "short_name": "Mini Games",
-    "description": "Play Tic-Tac-Toe, Bingo, and Dots & Boxes.",
+    "description": "Play six classic-style games locally or in private online rooms.",
     "start_url": "./",
     "scope": "./",
     "display": "standalone",

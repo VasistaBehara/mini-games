@@ -38,6 +38,18 @@ Features:
 - Auto-save/resume (localStorage)
 - Extra turn when completing a box
 
+### Memory Match
+
+Reveal pairs on a 4×4 grid. Play solo, take turns on one device, or share a room online. A successful match keeps your turn. Unmatched cards stay visible until the current player turns them back.
+
+### Number Slide
+
+Arrange the tiles in order with the empty space last. Play 3×3 or 4×4 locally, or race a friend online on matching 3×3 starting boards. Every shuffle starts from a solvable position.
+
+### Last Token
+
+Take one to three tokens from a pile of 21. Whoever takes the last one wins. Play against the arcade AI, pass the device to a friend, or take turns online.
+
 ## 🚀 Getting Started
 
 ### Prerequisites
@@ -101,7 +113,7 @@ Built with ❤️ | Mini Games Arcade © 2026
 
 Online rooms work across two browsers. From the arcade, choose **Play online**, create a room, share its invite, then pick a game in the lobby. From a game page, **Play online** preselects that game. Create a room for it or enter an existing room code. Once both players join, the host starts the round. Use the same room for rematches or return to the lobby to switch games.
 
-The online versions support two players in Tic-Tac-Toe, Bingo, and Dots & Boxes. Bingo players alternate calling numbers and mark their own cards. The server sends each player only their own card and never sends the uncalled deck. Dots & Boxes uses a 3×3 box board and gives a player another turn for completing a box.
+The online versions support two players in all six games. Bingo players alternate calling numbers and mark their own cards. The server sends each player only their own card and never sends the uncalled deck. Dots & Boxes uses a 3×3 box board and gives a player another turn for completing a box.
 
 ### Test locally
 
@@ -128,6 +140,6 @@ For local Workers development, use `wrangler dev` and override `ARCADE_ORIGINS` 
 
 Open the arcade in Chrome and choose **Install app** or **Add to Home screen**. On iPhone or iPad, open the arcade in Safari and use **Share → Add to Home Screen**. Installation is optional. The same URL also works in a browser tab.
 
-Open the arcade once online so the local games and their assets can be saved by the service worker. Tic-Tac-Toe, Bingo, and Dots & Boxes can then run without internet. Online rooms always need a connection to the room server.
+Open the arcade once online so the local games and their assets can be saved by the service worker. All six local games can then run without internet. Online rooms always need a connection to the room server.
 
 The manifest, icons, and service worker live under the same path as the arcade, so installs on GitHub Pages stay within `/mini-games/`. When updating the offline game files, increment the cache version in `sw.js` and update its precache list if a game is added.

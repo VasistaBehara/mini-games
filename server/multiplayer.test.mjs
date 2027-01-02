@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { test } from 'node:test';
 import { createArcadeServer } from './index.mjs';
+import { adjacent, bonusView, chooseTokenMove, createBonusRound, isSolved, playBonusMove } from '../js/bonus-rules.mjs';
 
 async function fixture(t) {
     const server = createArcadeServer('https://vasistabehara.github.io');
@@ -126,4 +127,84 @@ test('preview serves the Pages base path and limits cross-origin API access', as
     await api('/health', { status: 403, headers: { Origin: 'https://example.org' } });
     await api('/rooms', { data: {}, status: 403, headers: { Origin: 'https://example.org' } });
     await api('/rooms', { data: {}, status: 201, headers: { Origin: 'https://vasistabehara.github.io' } });
+});
+
+
+test('Memory Match hides unflipped cards and awards a second turn for a pair', () => {
+    const round = createBonusRound('memory-match', { random: upper => upper - 1 });
+    assert.deepEqual(bonusView('memory-match', round, 1).faces, Array(16).fill(null));
+    assert.ok(playBonusMove('memory-match', round, 1, { kind: 'flip', index: 0 }));
+    assert.equal(playBonusMove('memory-match', round, 0, { kind: 'flip', index: 0 }), undefined);
+    assert.equal(bonusView('memory-match', round, 1).faces[0], 0);
+    assert.equal(bonusView('memory-match', round, 1).faces[8], null);
+    playBonusMove('memory-match', round, 0, { kind: 'flip', index: 8 });
+    assert.equal(round.turn, 0);
+    assert.deepEqual(round.scores, [1, 0]);
+    playBonusMove('memory-match', round, 0, { kind: 'flip', index: 1 });
+    playBonusMove('memory-match', round, 0, { kind: 'flip', index: 2 });
+    assert.deepEqual(round.revealed, [1, 2]);
+    assert.ok(playBonusMove('memory-match', round, 0, { kind: 'flip', index: 3 }));
+    playBonusMove('memory-match', round, 0, { kind: 'cover' });
+    assert.equal(round.turn, 1);
+    assert.equal(bonusView('memory-match', round, 1).faces[1], null);
+});
+
+test('Number Slide produces solvable nontrivial layouts for both sizes', () => {
+    for (const size of [3, 4]) {
+        for (let trial = 0; trial < 15; trial++) {
+            const round = createBonusRound('number-slide', { size, players: 1 });
+            const board = round.boards[0];
+            assert.equal(new Set(board).size, size * size);
+            assert.equal(isSolved(board), false);
+            const tiles = board.filter(Boolean);
+            const inversions = tiles.reduce((count, n, index) =>
+                count + tiles.slice(index + 1).filter(other => other < n).length, 0);
+            const rowFromBottom = size - Math.floor(board.indexOf(0) / size);
+            assert.equal((inversions + (size % 2 === 0 ? rowFromBottom : 0)) % 2, size % 2 === 0 ? 1 : 0);
+        }
+    }
+    const finish = { size: 3, boards: [[1, 2, 3, 4, 5, 6, 7, 0, 8]], moves: [0], winner: null };
+    assert.ok(playBonusMove('number-slide', finish, 0, { kind: 'slide', index: 0, moves: 0 }));
+    assert.equal(playBonusMove('number-slide', finish, 0, { kind: 'slide', index: 8, moves: 0 }), undefined);
+    assert.equal(finish.winner, 0);
+    assert.equal(finish.moves[0], 1);
+});
+
+test('Number Slide race lets both seats move on their own boards at the same time', async t => {
+    const { api } = await fixture(t);
+    const host = await api('/rooms', { data: { game: 'number-slide' }, status: 201 });
+    const guest = await join(api, host, 'number-slide');
+    const started = await act(api, host, host, guest.state.version, { type: 'start' });
+    const guestStart = await api(roomPath(host), { token: guest.token });
+    assert.deepEqual(started.round.board, guestStart.round.board);
+    assert.equal(Object.hasOwn(guestStart.round, 'boards'), false);
+    const blank = started.round.board.indexOf(0);
+    const targets = started.round.board.map((_, index) => index).filter(index => adjacent(index, blank, 3));
+    const [hostMove, guestMove] = targets.map(index => ({
+        type: 'move', kind: 'slide', index, roundId: started.round.id, moves: 0
+    }));
+    await Promise.all([
+        act(api, host, host, started.version, hostMove),
+        act(api, host, guest, started.version, guestMove)
+    ]);
+    const hostView = await api(roomPath(host), { token: host.token });
+    const guestView = await api(roomPath(host), { token: guest.token });
+    assert.deepEqual(hostView.round.moves, [1, 1]);
+    assert.notDeepEqual(hostView.round.board, guestView.round.board);
+    await act(api, host, host, hostView.version, hostMove, 422);
+    await act(api, host, guest, guestView.version, { ...guestMove, moves: 1, roundId: -1 }, 409);
+});
+
+test('Last Token enforces the take limit, turn order, and last-token winner', () => {
+    const round = createBonusRound('last-token');
+    assert.ok(playBonusMove('last-token', round, 1, { kind: 'take', count: 1 }));
+    assert.ok(playBonusMove('last-token', round, 0, { kind: 'take', count: 4 }));
+    let player = 0;
+    while (round.winner === null) {
+        const count = player === 0 ? chooseTokenMove(round.remaining) : Math.min(2, round.remaining);
+        assert.equal(playBonusMove('last-token', round, player, { kind: 'take', count }), undefined);
+        player = 1 - player;
+    }
+    assert.equal(round.remaining, 0);
+    assert.equal(round.winner, 0);
 });

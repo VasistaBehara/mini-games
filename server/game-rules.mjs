@@ -1,4 +1,5 @@
 import { randomInt } from 'node:crypto';
+import { bonusView, createBonusRound, isBonusGame, playBonusMove } from '../js/bonus-rules.mjs';
 
 export class RoomError extends Error {
     constructor(status, message) {
@@ -132,16 +133,21 @@ const rules = {
 };
 
 export function newRound(game, first) {
+    if (isBonusGame(game)) return createBonusRound(game, { first, random: randomInt });
     return rules[game].create(first);
 }
 
 export function playMove(game, round, player, move) {
     if (round.winner !== null) invalid('This round has ended.');
-    rules[game].play(round, player, move);
+    if (isBonusGame(game)) {
+        const error = playBonusMove(game, round, player, move);
+        if (error) invalid(error);
+    } else rules[game].play(round, player, move);
 }
 
 export function viewRound(game, round, player) {
     if (!round) return null;
+    if (isBonusGame(game)) return bonusView(game, round, player);
     // Private games provide an explicit view for each seat.
     return rules[game].view ? rules[game].view(round, player) : round;
 }
