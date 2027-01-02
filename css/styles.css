@@ -523,7 +523,7 @@ button {
     transition: all var(--transition-fast);
 }
 
-.ttt-cell:hover:not(.taken) {
+.ttt-cell:hover:not(.taken, [aria-disabled="true"]) {
     background: var(--color-bg-card);
     border-color: var(--color-primary);
     transform: scale(1.05);

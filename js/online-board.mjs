@@ -21,12 +21,14 @@ function grid(className, columns) {
 const boards = {
     'tic-tac-toe'(state, move) {
         const { round, player } = state;
-        const board = grid('online-grid online-tic', 3);
+        const board = grid('ttt-board glass-card', 3);
         round.board.forEach((value, index) => {
             const symbol = value === null ? '' : symbols[value];
             const button = moveButton(`cell-${index}`, symbol, `Square ${index + 1}, ${symbol || 'empty'}`,
                 round.winner === null && round.turn === player && value === null, () => move('place', { index }));
-            if (round.winningLine.includes(index)) button.classList.add('online-winning');
+            button.classList.add('ttt-cell');
+            if (symbol) button.classList.add(symbol.toLowerCase(), 'taken');
+            if (round.winningLine.includes(index)) button.classList.add('winning');
             board.append(button);
         });
         return board;
@@ -104,7 +106,14 @@ const boards = {
 
 export function renderBoard(container, state, move) {
     const focused = document.activeElement?.dataset.moveKey;
-    container.replaceChildren(boards[state.game](state, move));
+    const board = boards[state.game](state, move);
+    if (state.game === 'tic-tac-toe') {
+        const previousCells = container.querySelectorAll('.ttt-cell');
+        board.querySelectorAll('.ttt-cell').forEach((cell, index) => {
+            if (cell.textContent && previousCells[index]?.textContent === '') cell.classList.add('animate');
+        });
+    }
+    container.replaceChildren(board);
     if (focused) {
         const button = [...container.querySelectorAll('button')].find(item => item.dataset.moveKey === focused);
         button?.focus({ preventScroll: true });

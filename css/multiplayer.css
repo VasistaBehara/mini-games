@@ -35,7 +35,6 @@
     border-radius: var(--radius-md);
     font: inherit;
 }
-.online-tic button { font-size: clamp(1.25rem, 5vw, 2rem); }
 .online-grid .online-winning { background: #14532d; border-color: #22c55e; }
 .online-called { max-width: 42rem; margin-top: .75rem; color: var(--color-text-secondary); }
 .online-dots { display: grid; justify-items: stretch; align-items: stretch; width: min(100%, 23rem); margin-top: .8rem; }
