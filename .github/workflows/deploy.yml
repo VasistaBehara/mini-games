@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Collect static site files
         env:
-          MULTIPLAYER_API_URL: ${{ vars.MULTIPLAYER_API_URL }}
+          MULTIPLAYER_API_URL: ${{ vars.MULTIPLAYER_API_URL || 'https://mini-games-rooms.vasistabehara-arcade.workers.dev/api' }}
         run: |
           mkdir site
           cp index.html bingo.html dotsandboxes.html tictactoe.html multiplayer.html manifest.webmanifest sw.js site/

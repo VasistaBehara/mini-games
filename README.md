@@ -118,7 +118,7 @@ Open [localhost:8080/mini-games/](http://localhost:8080/mini-games/) in two inde
 
 Use Cloudflare Workers Free with the SQLite-backed Durable Object binding in `wrangler.jsonc`. In Workers Builds, connect the `claude` branch of this repo to a Worker named `mini-games-rooms` and use `npx wrangler deploy` as the deployment command. The Worker serves only the room API; GitHub Pages serves the arcade.
 
-After `/api/health` responds on the Worker’s HTTPS URL, set the GitHub Actions repository variable `MULTIPLAYER_API_URL` to that public URL plus `/api` and rerun the latest Pages deployment. The Pages build hides **Play online** links until this endpoint is configured. Keep `ARCADE_ORIGINS` limited to your actual arcade origins; if a custom domain is added later, append it with a comma.
+GitHub Pages uses the deployed [room API](https://mini-games-rooms.vasistabehara-arcade.workers.dev/api/health). To move the backend, set the GitHub Actions repository variable `MULTIPLAYER_API_URL` to the new public HTTPS API base and rerun the latest Pages deployment. Keep `ARCADE_ORIGINS` limited to your actual arcade origins; if a custom domain is added later, append it with a comma.
 
 A separate Durable Object stores each room. Game updates normally arrive through an authenticated WebSocket, and the browser falls back to periodic requests if the connection drops. An empty room is deleted when the last player leaves. Rooms also expire after two hours without a join, game action, or explicit leave; polling and idle tabs do not extend this. Refreshing the same tab can recover its seat until the room expires.
 
